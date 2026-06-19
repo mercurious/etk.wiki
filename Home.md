@@ -1,5 +1,5 @@
 # Emulation Tuning Kit Wiki
-The project is founded on the premise of tuning for *Gran Turismo HD Concept, 5 Prologue Spec II & III, GT5, and GT6* but it's possibel that other games may benefit from these optimization.
+The project is founded on the premise of tuning for *Gran Turismo HD Concept, 5 Prologue Spec II & III, GT5, and GT6* for Snapdragon 8 Adreno 650 (SM8250) devices but it's possible that other games and devices may benefit from these optimizations. YMMV.
 - [Tested Games](https://github.com/mercurious/etk/wiki/Tested-Games)
 ## Manuals and Guides
 - [README](https://github.com/mercurious/etk/tree/main#the-emulation-tuning-kit) for installation guides, licensing, disclaimers, etc.
