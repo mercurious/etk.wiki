@@ -1,4 +1,4 @@
-## Getting Started with ROCKNIX Pro-tips
+## Getting Started with ROCKNIX and Pro-tips
 ### To boot into ROCKNIX running on an SD card with Android as the default OS:
 1. Start the device in Android and reboot. 
 1. Before Retroid Pocket logo appears, hold down the Volume-Up button and let go as soon as you see the U-Boot logo (a little submarine icon in the corner)
