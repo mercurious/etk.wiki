@@ -1,5 +1,5 @@
 # Emulation Tuning Kit Wiki
-
+- [Tested Games](https://github.com/mercurious/etk/wiki/Tested-Games)
 ## Manuals and Guides
 - README
 - [ETK Pitstop App](https://github.com/mercurious/etk/wiki/ETK-Pitstop-App)
