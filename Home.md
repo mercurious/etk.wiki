@@ -6,3 +6,4 @@
 - Track Manual
 - ROCKNIX Tips and Tricks
 - Claude Cockpit Skill
+- [FAQ](https://github.com/mercurious/etk/wiki/FAQ)
