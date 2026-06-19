@@ -4,6 +4,6 @@
 - README
 - ETK Pitstop App
 - Track Manual
-- ROCKNIX Tips and Tricks
+- [Using ROCKNIX Guide](https://github.com/mercurious/etk/wiki/Using-ROCKNIX-Guide)
 - Claude Cockpit Skill
 - [FAQ](https://github.com/mercurious/etk/wiki/FAQ)
