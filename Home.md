@@ -3,7 +3,7 @@ The project is founded on the premise of tuning for *Gran Turismo HD Concept, 5 
 - [Tested Games](https://github.com/mercurious/etk/wiki/Tested-Games)
 ## Manuals and Guides
 - [README](https://github.com/mercurious/etk/tree/main#the-emulation-tuning-kit) for installation guides, licensing, disclaimers, etc.
-- The [ETK Pitstop App](https://github.com/mercurious/etk/wiki/ETK-Pitstop-App) is the on-device tuning console for Tuning, Telemetry, Tools, Driver, Paddock features.
+- The [ETK Pitstop App](https://github.com/mercurious/etk/wiki/ETK-Pitstop-App) is the on-device tuning console for [Tuning](https://github.com/mercurious/etk/wiki/ETK-Pitstop-App#etk-telemetry), [Telemetry](https://github.com/mercurious/etk/wiki/ETK-Pitstop-App#etk-telemetry), [Tools](https://github.com/mercurious/etk/wiki/ETK-Pitstop-App#etk-tools), [Driver](https://github.com/mercurious/etk/wiki/ETK-Pitstop-App#etk-driver), [Paddock](https://github.com/mercurious/etk/wiki/ETK-Pitstop-App#setting-up-the-private-paddock-optional) features.
 - The [Track Manual](https://github.com/mercurious/etk/wiki/Track-Manual) shows you how use use the ETK in games
 - To get started [Using ROCKNIX](https://github.com/mercurious/etk/wiki/Using-ROCKNIX-Guide)
 - The [Claude Cockpit Skill](https://github.com/mercurious/etk/wiki/Claude-Cockpit-Skill) lets you drive in real-time with Claude as your spotter over USB or WiFi
