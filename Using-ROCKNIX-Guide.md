@@ -1,3 +1,24 @@
+## Getting Started with ROCKNIX Pro-tips
+### To boot into ROCKNIX running on an SD card with Android as the default OS:
+1. Start the device in Android and reboot. 
+1. Before Retroid Pocket logo appears, hold down the Volume-Up button and let go as soon as you see the U-Boot logo (a little submarine icon in the corner)
+### To always boot into ROCKNIX as the default OS:
+1. Hold Volume-Down button while starting device to open loader menu, the `abl`
+1. Use volume buttons to switch modes that include `Restart bootloader`,`Recovery mode`,`Emergency mode`,`Switch Boot mode`,`Power off`,`START`
+1. Select `Switch Boot mode` with vol buttons and press `POWER`
+1. `BOOT MODE` will switch to `Loader`
+1. Select `START` with vol buttons and press `POWER`
+1. Use the same process to `Switch Boot mode` back to `Android`.
+### To share games between ROCKNIX and Android:
+1. Store your games in `/storage/games-internal/roms/` and see [ROCKNIX documentation](https://rocknix.org/play/add-games/) for further details.
+1. Let your Android apps gain permissions for this folder.
+### To access your card after installing ROCKNIX:
+Your PC or Mac will no longer read the card through an SD card reader over USB because of its ROCKNIX partition. Try one of these options instead: 
+1. Use SMB in Windows or macOS to mount SM8250 as a drive
+1. Use an SFTP client
+1. Use [ROCKNIX USB-GADGET mode](https://rocknix.org/play/add-games/#option-2-usb-gaget-modes).
+
+
 # Disable GRUB Menu at Boot
 You can disable the GRUB device select screen that appears at boot. This will shave seconds off your boot-time. The recovery option listed has been tested and it doesn't appear to do anything useful when you actually need a recovery.
 
