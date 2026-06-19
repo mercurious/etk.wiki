@@ -13,3 +13,5 @@ You can disable the GRUB device select screen that appears at boot. This will sh
 `grep timeout= /flash/EFI/BOOT/grub.cfg`
 1. Flush and put it back read-only:  
 `sync && mount -o remount,ro /flash`
+
+> **Note:** ROCKNIX OS updates regenerate the EFI grub.cfg and revert this tweak — re-run these steps after every update.
