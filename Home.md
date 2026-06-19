@@ -7,3 +7,4 @@
 - [Using ROCKNIX Guide](https://github.com/mercurious/etk/wiki/Using-ROCKNIX-Guide)
 - [Claude Cockpit Skill](https://github.com/mercurious/etk/wiki/Claude-Cockpit-Skill)
 - [FAQ](https://github.com/mercurious/etk/wiki/FAQ)
+- [Customizing ETK](https://github.com/mercurious/etk/wiki/Customizing-the-ETK-Installation)
