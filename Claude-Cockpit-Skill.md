@@ -7,5 +7,5 @@ Claude acts as your pit engineer and team coach. Connect your rig to your host c
 - [Android Guide](https://github.com/mercurious/etk/blob/main/docs/guides/A_Cockpit_Quickstart_Android.md)
 
 # Experimental Use
-Claude can be trained with recordings by marking sections with gamepad chord combos and then attempts to play them autonomously with synesthetic gamepad movies. Only barely works on Android with the ETK aPSE3 Shader Patch v4 and up. ROCKNIX not supported. 
+Claude can be trained with recordings by marking sections with gamepad chord combos and then attempts to play them autonomously with synthetic gamepad movies. Only barely works on Android with the ETK aPSE3 Shader Patch v4 and up. ROCKNIX not supported. 
 - [aPS3e Shader Patch Fork](https://github.com/mercurious/etk/blob/main/docs/guides/C_aPS3e_Fork_v4_Install.md)
