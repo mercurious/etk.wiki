@@ -11,14 +11,14 @@ Found in the ROCKNIX ES front-end Tools carousel item.
 - Session Detail View
   - Clean View: Shows Duration and telemetry summary
   - Crash View: Shows crash type with explanation, peak stats, the driver dial it ran under, and **suggested Tuning fixes**. If a frame was captured at the freeze, press **up** to view the **crash frame** full-screen on the device (any button dismisses).
-<img src="docs/screenshots/etk_ROCKNIX_20260531_191734.png" width="600" alt="ETK Pitstop App Clean Detail View" />  
-<img src="docs/screenshots/etk_ROCKNIX_20260531_191740.png" width="600" alt="ETK Pitstop App Crash Detail View" />
+
+![ETK Pitstop App Clean Detail View](https://github.com/mercurious/etk/blob/main/docs/screenshots/etk_ROCKNIX_20260531_191734.png)
+![ETK Pitstop App Crash Detail View](https://github.com/mercurious/etk/blob/main/docs/screenshots/etk_ROCKNIX_20260531_191740.png)
  
 ### ETK Tuning
 Easily tweak emulation settings on the device. The subset of RPCS3 settings can be customized in `config/pitstop_fields.json`
 
-<img src="docs/screenshots/etk_ROCKNIX_20260526_132607.png" width="600"
-     alt="ETK Pitstop TUNING tab for GT5P: RPCS3 settings list including Audio Backend FAudio, PPU Threads 2, Resolution Scale 75, Frame Limit 30, Shader Mode Async Recompiler with Shader Interpreter" />
+![ETK Pitstop TUNING tab for GT5P: RPCS3 settings list including Audio Backend FAudio, PPU Threads 2, Resolution Scale 75, Frame Limit 30, Shader Mode Async Recompiler with Shader Interpreter](https://github.com/mercurious/etk/blob/main/docs/screenshots/etk_ROCKNIX_20260526_132607.png)
 
 *ETK Pitstop TUNING tab for GT5P. The on-board subset of RPCS3 settings most relevant to per-game tuning, gamepad-editable in place. The exposed field set is defined in `config/pitstop_fields.json` — extend or trim per device. `B` saves to the per-game config; `L1`/`R1` cycle tabs.*
 
@@ -31,14 +31,12 @@ Tune the graphics driver itself, not just the emulator. The **DRIVER** tab expos
 3. Configure the screenshot tool's `L1` single-finger camera-shutter feature to work always, on in-game, or never. The `SELECT` + `dpad-up` combo will continue to take ETK style screenshots.
 4. **Manage Shaders** — every ROCKNIX nightly rebuilds the graphics driver, which strands the shaders cached against the old build as dead weight (a saturated vault can be >90% stale). This screen shows a per-game fresh/stale graph and lets you **Sweep** the stale orphans to reclaim space, **Delete** a game's whole vault, or **Clear** the RPCS3 cache — each gated behind a confirm.
 
-
-
 ## How to Use Simple Telemetry
 ETK Pitstop's TELEMETRY tab shows the per-game session ledger of the last game launched. To switch the visible game, launch a different game in RPCS3, quit back to ROCKNIX, then reopen ETK Pitstop — it will show that game's career rollup and tuning history. Every session, every crash, and every config change is recorded so you can correlate tuning experiments with outcomes.
 
 **Session detail:** in the TELEMETRY tab, move the row cursor with the **D-pad** and press the **confirm** button to open a full-screen detail card for that session (**back** returns). A clean run shows duration, shaders harvested, and ASCII gauges for temp / load / RAM / battery drain; a crash shows what failed, where it died, and the suggested tuning fix pulled from the crash-signature catalog.
 
-![ETK Pitstop TELEMETRY tab showing GT5 career: 6 sessions, 50% clean, 3 crashes, 7639 shaders banked, recent session log with RECOVERY:Adreno and config-change events](http://github.com/mercurious/etk/docs/screenshots/etk_ROCKNIX_20260526_132108.png)
+![ETK Pitstop TELEMETRY tab showing GT5 career: 6 sessions, 50% clean, 3 crashes, 7639 shaders banked, recent session log with RECOVERY:Adreno and config-change events](https://github.com/mercurious/etk/blob/main/docs/screenshots/etk_ROCKNIX_20260526_132108.png)
 
 *ETK Pitstop TELEMETRY tab for Gran Turismo 5 (BCUS98114). Career rollup: **6 sessions · 50% clean · 3 crashes · 7,639 shaders banked · +1,273 avg/session**. The session log shows the full ledger schema — duration, RAM peak, load, GPU temp, battery drain, new-shader count, and the recovery signature (`RECOVERY:Adreno` = fence timeout, `RECOVERY:Silent` = soft hang). Config changes are logged inline so every tuning experiment is reproducible.*
 
@@ -50,13 +48,9 @@ The ETK solves the problem of installing PS3 Packages on ROCKNIX which is otherw
 1. Wait for the automated process where ETK will handle RPCS3 installation for you and follow the on screen overlay instructions
 1. Quit ETK Pitstop after installation and run **Update Gamelists** in ROCKNIX so the newly-installed PS3 game appears in the PS3 system list. (Note: this does NOT refresh the ETK Pitstop entry itself — that's installed once by `./install.sh` and persisted by the Sentry.)
 
-<img src="docs/screenshots/etk_ROCKNIX_20260526_132606.png" width="600"
-     alt="ETK Pitstop TOOLS tab: 'Install a staged PS3 Package' highlighted, 'Uninstall a Game' below; staging drop folder path shown" />
+![ETK Pitstop TOOLS tab: 'Install a staged PS3 Package' highlighted, 'Uninstall a Game' below; staging drop folder path shown](https://github.com/mercurious/etk/blob/main/docs/screenshots/etk_ROCKNIX_20260526_132606.png)
 
 *ETK Pitstop TOOLS tab — headless PS3 `.pkg` installer. Drop one `.pkg` (plus a `.rap` licence if needed) into the staging folder shown, select **Install a staged PS3 Package**, and ETK drives RPCS3 through the install with overlay prompts. Solves the "you can't operate the RPCS3 desktop UI with just a gamepad" problem.*
-
-
-
 
 ## Setting Up the Private Paddock (optional)
 The **Private Paddock** is your own personal cloud backup for shaders, a 2GB per-game remote vault that includes your settings and saves, all pushed and pulled straight from the rig to and from **your own private GitHub repo** over WiFi, with no host computer in the loop. ETK ships the tooling; the bytes are yours and are never shared. The **PADDOCK** tab only appears in ETK Pitstop once you've configured a token, so this whole feature is opt-in — leave the token blank and nothing changes.
