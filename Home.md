@@ -5,5 +5,5 @@
 - [ETK Pitstop App](https://github.com/mercurious/etk/wiki/ETK-Pitstop-App)
 - [Track Manual](https://github.com/mercurious/etk/wiki/Track-Manual)
 - [Using ROCKNIX Guide](https://github.com/mercurious/etk/wiki/Using-ROCKNIX-Guide)
-- Claude Cockpit Skill
+- [Claude Cockpit Skill](https://github.com/mercurious/etk/wiki/Claude-Cockpit-Skill)
 - [FAQ](https://github.com/mercurious/etk/wiki/FAQ)
