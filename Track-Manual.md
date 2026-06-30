@@ -23,6 +23,6 @@ Custom buttons to get you around the track at dangerous speeds.
 | Gamepad Button | ETK Command | Button Description | Details |
 |---|---|---|---|
 | `L1` | **single-finger screenshot** | left top trigger button | **Requires in-game un-binding/un-mapping**. Screenshots stored at `/storage/roms/etk/screenshots`, `install.sh` syncs `etk/screenshots`. Disable `L1` one-finger trigger feature in ETK Pitstop > TOOLS > `3. Screeshot on L1: disabled` and use two-handed `SELECT` + `D-pad-up` instead. |
-| `L3` | **DDU HUD** | left analog button | Toggles ETK DDU dashboard between top and bottom of screen |
-| `R3` | **PANIC RECOVERY** | right analog button | Recover from a crash or freeze. Reboot recommended after returning to ROCKNIX ES frontend. |
+| `R1` + `L3` | **DDU HUD** | left analog button | Toggles ETK DDU dashboard between top and bottom of screen |
+| `L1` + `R3` | **PANIC RECOVERY** | right analog button | Recover from a crash or freeze. Reboot recommended after returning to ROCKNIX ES frontend. |
 | `POWER` | **Kernel Panic** | device's power button | If you cause a *kernel panic* the ETK Recovery function will not work. Hold the `POWER` button down until the device reboots to the Retroid Pocket logo. |
