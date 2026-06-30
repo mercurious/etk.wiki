@@ -8,4 +8,5 @@ The project is founded on the premise of tuning for *Gran Turismo HD Concept, 5 
 - To get started [Using ROCKNIX](https://github.com/mercurious/etk/wiki/Using-ROCKNIX-Guide)
 - The [Claude Cockpit Skill](https://github.com/mercurious/etk/wiki/Claude-Cockpit-Skill) lets you drive in real-time with Claude as your spotter over USB or WiFi
 - [FAQ](https://github.com/mercurious/etk/wiki/FAQ)
+- [Screenshot Gallery](https://github.com/mercurious/etk/wiki/ETK-Screenshot-Gallery)
 - [Customizing ETK](https://github.com/mercurious/etk/wiki/Customizing-the-ETK-Installation)
