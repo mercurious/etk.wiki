@@ -1,6 +1,8 @@
 # Introducing the ETK Turnip GTK Driver for ROCKNIX
 
-ETK ships its own build of the **Mesa "Turnip" Vulkan driver** for the Adreno 650 — the **GTK** (Gran-Turismo-tuned) fork — alongside ROCKNIX's stock driver. It's a small, surgical patch set on Mesa Turnip 26.1.3 aimed at exactly one job: making **PS3 emulation (RPCS3) on the SM8250** hold together longer and feel smoother. On the rig it roughly **doubles how long a Gran Turismo session runs** before it crashes — without claiming to *stop* the crashes (it doesn't; see [Limitations](#limitations)).
+- [ETK Turnip GTK Repository](https://github.com/mercurious/etk-turnip-gtk)
+
+ETK ships its own [build](https://github.com/mercurious/etk-turnip-gtk) of the **Mesa "Turnip" Vulkan driver** for the Adreno 650 — the **GTK** (Gran-Turismo-tuned) fork — alongside ROCKNIX's stock driver. It's a small, surgical patch set on Mesa Turnip 26.1.3 aimed at exactly one job: making **PS3 emulation (RPCS3) on the SM8250** hold together longer and feel smoother. On the rig it roughly **doubles how long a Gran Turismo session runs** before it crashes — without claiming to *stop* the crashes (it doesn't; see [Limitations](#limitations)).
 
 It's a real driver swap, not a config tweak: the on-device **DRIVER tab** binds the GTK `.so` over the stock one at boot, and you can flip back to stock anytime.
 
