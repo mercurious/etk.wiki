@@ -8,6 +8,7 @@ The project is founded on the premise of tuning for *Gran Turismo HD Concept, 5 
 - To get started [Using ROCKNIX](https://github.com/mercurious/etk/wiki/Using-ROCKNIX-Guide)
 - Introducing [GTK Turnip for ROCKNIX](https://github.com/mercurious/etk/wiki/Using-MESA-Turnip-GTK), a new freedreno video driver tuned for GT5P
 - The [Claude Cockpit Skill](https://github.com/mercurious/etk/wiki/Claude-Cockpit-Skill) lets you drive in real-time with Claude as your spotter over USB or WiFi
+- For developers: a portable [CLAUDE.md Bootstrap for ROCKNIX Development](https://github.com/mercurious/etk/wiki/CLAUDE.md-Bootstrap-for-ROCKNIX-Development) — the platform's hard-won nuances (ROCKNIX, RPCS3, MESA Turnip, Snapdragon) distilled for anyone building on ROCKNIX with Claude, ETK not required
 - [FAQ](https://github.com/mercurious/etk/wiki/FAQ)
 - [Screenshot Gallery](https://github.com/mercurious/etk/wiki/ETK-Screenshot-Gallery)
 - [Customizing ETK](https://github.com/mercurious/etk/wiki/Customizing-the-ETK-Installation)
