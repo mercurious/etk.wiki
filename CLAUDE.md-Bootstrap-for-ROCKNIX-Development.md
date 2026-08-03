@@ -184,7 +184,7 @@ real hardware (Snapdragon 865 / Adreno 650 class). Front-load them; don't re-der
   wildly noisy; demand N≥3 before believing any fix.
 
 ---
-*Distilled from a year of AI-assisted development of a ROCKNIX-based emulation project
+*Distilled from three months of AI-assisted development of a ROCKNIX-based emulation project
 (SM8250 / Retroid Pocket class hardware). Versions cited were current at ROCKNIX official
 20260801; verify moving targets (get_setting, InputPlumber, partition layout) against your
 release. Corrections welcome — edit this page or open an issue on the ETK repo.*
