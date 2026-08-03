@@ -12,3 +12,4 @@ The project is founded on the premise of tuning for *Gran Turismo HD Concept, 5 
 - [FAQ](https://github.com/mercurious/etk/wiki/FAQ)
 - [Screenshot Gallery](https://github.com/mercurious/etk/wiki/ETK-Screenshot-Gallery)
 - [Customizing ETK](https://github.com/mercurious/etk/wiki/Customizing-the-ETK-Installation)
+- [AI Bootstrap](https://github.com/mercurious/etk/wiki/CLAUDE.md-Bootstrap-for-ROCKNIX-Development) for ROCKNIX dev
