@@ -1,98 +1,76 @@
-## The ETK Pitstop ROCKNIX App
-Found in the ROCKNIX ES front-end Tools carousel item.
+# The ETK Pitstop ROCKNIX App
 
-### ETK Telemetry
-- Career
-  - Shows total playtime, number of sessions, percent clean (no crashes), crash stats (recovery/panic)
-  - Number of shaders banked, avg shaders per session, clean streak (best streak)
-- Ledger: Shows session history at a glance
-  - TIME|STATUS|DURATION|RAM|LOAD|TEMP|BATTERY DRAIN|SHADERS HARVESTED
-  - Records every session and tuning change from the Tuning tab.
-- Session Detail View
-  - Clean View: Shows Duration and telemetry summary
-  - Crash View: Shows crash type with explanation, peak stats, the driver dial it ran under, and **suggested Tuning fixes**. If a frame was captured at the freeze, press **up** to view the **crash frame** full-screen on the device (any button dismisses).
+The pit wall screen, on the device. Found in the ROCKNIX EmulationStation **Tools** carousel after `install.sh` (reboot once after the first install). Six tabs — `L1`/`R1` cycle them: **TELEMETRY · TUNING · TOOLS · DRIVER · POWER · PADDOCK** (PADDOCK appears only once a Private Paddock token is configured). The title bar shows the Pitstop version, the live driver build and the core the next launch will run.
 
+## TELEMETRY
+- **Career** — total playtime, number of sessions, percent clean (no crashes), crash stats (recovery/panic), shaders banked, average shaders per session, best clean streak.
+- **Ledger** — the session history at a glance: `TIME | STATUS | DURATION | RAM | LOAD | TEMP | BATTERY DRAIN | SHADERS HARVESTED`. Every session, every crash and every tuning change from the TUNING tab is recorded, so you can correlate experiments with outcomes. New in 0.10.0: the black box records the chip's **reset reason** at every boot, so a silent death reads differently from a power cut, an overheat cutoff or a plain reboot; the audio line carries a **drop counter** (`drop=`, whole blocks the game fell behind on — old sessions read "unknown", never zero).
+- **Session detail** — move the cursor with the D-pad and press confirm. A clean run shows duration, shaders harvested and gauges for temp / load / RAM / battery drain; a crash shows what failed, where it died, the driver dial and power map it ran under, and the **suggested tuning fix** from the crash-signature catalog. If a frame was captured at the freeze, press **up** to view it full-screen.
+
+The TELEMETRY tab shows the last game launched. To switch, launch a different game, quit back to ROCKNIX, reopen the Pitstop.
+
+![ETK Pitstop TELEMETRY tab showing GT5 career](https://github.com/mercurious/etk/blob/main/docs/screenshots/etk_ROCKNIX_20260526_132108.png)
 ![ETK Pitstop App Clean Detail View](https://github.com/mercurious/etk/blob/main/docs/screenshots/etk_ROCKNIX_20260531_191734.png)
 ![ETK Pitstop App Crash Detail View](https://github.com/mercurious/etk/blob/main/docs/screenshots/etk_ROCKNIX_20260531_191740.png)
- 
-### ETK Tuning
-Easily tweak emulation settings on the device. The subset of RPCS3 settings can be customized in `config/pitstop_fields.json`
 
-![ETK Pitstop TUNING tab for GT5P: RPCS3 settings list including Audio Backend FAudio, PPU Threads 2, Resolution Scale 75, Frame Limit 30, Shader Mode Async Recompiler with Shader Interpreter](https://github.com/mercurious/etk/blob/main/docs/screenshots/etk_ROCKNIX_20260526_132607.png)
+## TUNING
+Tweak emulation settings on the device with the gamepad. The on-board subset of RPCS3 settings is defined in `config/pitstop_fields.json` — extend or trim per device. `B` saves to the per-game config. Three sections:
+- **CORE** — pin this title to a specific RPCS3 core build from the catalog (behaviour-neutral until you pin; with no pins every launch runs the certified core). Takes effect at the next launch; each core keeps its own PPU cache, so pin, don't flap. `ETK_CORE_SWAP=0` hides it.
+- **CONFIG** — the per-title RPCS3 fields.
+- **PATCH** — RPCS3's own community patches for the selected title as switches (MLAA off, deltatime, frame caps…). Nothing is enabled until you flip one; the active set is recorded in the ledger (`patches=`) because a patch *is* a tune.
 
-*ETK Pitstop TUNING tab for GT5P. The on-board subset of RPCS3 settings most relevant to per-game tuning, gamepad-editable in place. The exposed field set is defined in `config/pitstop_fields.json` — extend or trim per device. `B` saves to the per-game config; `L1`/`R1` cycle tabs.*
+New titles never start on bare defaults: a PKG install or an `.iso` dropped into `roms/ps3` is seeded from the kit's shipped per-title tune when one exists, or from the golden default (`ETK_GOLDEN_SEED`, `ETK_NOTEBOOK_SEED`, `ETK_ISO_ONBOARD`).
 
-### ETK Driver
-Tune the graphics driver itself, not just the emulator. The **DRIVER** tab exposes the Mesa/Turnip environment knobs as gamepad dials — `TU_AUTOTUNE_ALGO` (the GMEM↔system-memory render decision) and the `TU_DEBUG` isolation ladder. **APPLY** injects them via `profile.d` (effective on the next game launch, and they survive a cold boot); **Reset** returns to Turnip's stock autotune. Every APPLY tags the race ledger with the active dial set, so a session's outcome is attributable to the exact driver tune it ran under. Discipline lives in the screen copy: *one knob per soak — change one, drive real laps, read the ledger.*
+![ETK Pitstop TUNING tab for GT5P](https://github.com/mercurious/etk/blob/main/docs/screenshots/etk_ROCKNIX_20260526_132607.png)
 
-### ETK Tools
-1. Easily install PS3 packages. Follow the on screen instructions and overlays during the automated process.
-2. Easily uninstall PS3 packages
-3. Configure the screenshot tool's `L1` single-finger camera-shutter feature to work always, on in-game, or never. The `SELECT` + `dpad-up` combo will continue to take ETK style screenshots.
-4. **Manage Shaders** — every ROCKNIX nightly rebuilds the graphics driver, which strands the shaders cached against the old build as dead weight (a saturated vault can be >90% stale). This screen shows a per-game fresh/stale graph and lets you **Sweep** the stale orphans to reclaim space, **Delete** a game's whole vault, or **Clear** the RPCS3 cache — each gated behind a confirm.
+## TOOLS
+The ten rows, in order:
+1. **Manage Shaders & Caches** — a per-game fresh/stale graph of the shader vault (a new driver build strands old shaders as dead weight); **Sweep** the stale orphans, **Delete** a game's vault, or **Clear** RPCS3's caches — each behind a confirm.
+2. **Install a staged PS3 Package** — drop one `.pkg` (and a `.rap` if needed) into `/storage/roms/etk/pkg_install_drop/`, select this, and the install runs in the **background** with on-screen progress; a game launch pauses it and it resumes after. Run **Update Gamelists** in ROCKNIX afterwards so the title appears. The config seed is recorded in the ledger.
+3. **Uninstall a Game.**
+4. **Trigger Calibration** — per-stick calibration for the top end of L2/R2. New in 0.10.0: the screen seeds from where the trigger really rests, shows the rest value, tags a dragging trigger **DRAG** in red, and **SAVE refuses** a threshold at or below the floor (three saves on a 12 GB unit had written 0 while L2 rested at 13–20, so every launch braked). Never copy one handheld's numbers to another.
+5. **Screenshot on L1+L2** — `in-game` (default), `always`, or `disabled`. `L1`+`L2` together takes an ETK screenshot with the overlay included; screenshots land in `/storage/roms/etk/screenshots` and `install.sh` syncs them home.
+6. **Bog Sampler** — a chord-triggered perf sampler for a sluggish moment.
+7. **Pitlink (Engineer link)** — on/off; ships off. The USB channel starts at once, the core picks it up at the next game launch. [Pitlink](Pitlink).
+8. **Autonomy (Engineer hunts)** — on/off; ships off and inert. The kill switch at the car for a signed crash hunt. [Engineer Autonomy](Engineer-Autonomy).
+9. **Install PS3 Firmware** — drop the `.pup` into `/storage/roms/etk/firmware_drop/` first; install firmware before launching any game.
+10. **Check for ETK Updates** — updates the kit, and the whole certified stack (core, driver, kernel) from the release manifest, in place from GitHub — no computer needed (`ETK_SELF_UPDATE=0` hides it).
 
-## How to Use Simple Telemetry
-ETK Pitstop's TELEMETRY tab shows the per-game session ledger of the last game launched. To switch the visible game, launch a different game in RPCS3, quit back to ROCKNIX, then reopen ETK Pitstop — it will show that game's career rollup and tuning history. Every session, every crash, and every config change is recorded so you can correlate tuning experiments with outcomes.
+![ETK Pitstop TOOLS tab](https://github.com/mercurious/etk/blob/main/docs/screenshots/etk_ROCKNIX_20260526_132606.png)
 
-**Session detail:** in the TELEMETRY tab, move the row cursor with the **D-pad** and press the **confirm** button to open a full-screen detail card for that session (**back** returns). A clean run shows duration, shaders harvested, and ASCII gauges for temp / load / RAM / battery drain; a crash shows what failed, where it died, and the suggested tuning fix pulled from the crash-signature catalog.
+## DRIVER
+Tune the graphics driver itself, not just the emulator. The **DRIVER BUILD** selector lists the catalog — `stock` (ROCKNIX's own Turnip) and the certified GTK builds (nine in 0.10.0, `26.2.2_gtk_0.7` certified) — reboot-gated: the pick is *selected* now and *loaded* after a cold boot. The **dial ladder** below it tunes the loaded driver at the next game launch (no reboot): the LSD gears from **Max Stability** (`zlatez`, the shipping default since 0.9.0) down, plus the isolation flags. **APPLY** injects them via `profile.d`; **Reset** returns to Turnip's stock autotune. Every APPLY tags the ledger with the active dial set, so a session is attributable to the exact driver tune it ran under. *One knob per soak.* Full page: [Using MESA Turnip GTK](Using-MESA-Turnip-GTK).
 
-![ETK Pitstop TELEMETRY tab showing GT5 career: 6 sessions, 50% clean, 3 crashes, 7639 shaders banked, recent session log with RECOVERY:Adreno and config-change events](https://github.com/mercurious/etk/blob/main/docs/screenshots/etk_ROCKNIX_20260526_132108.png)
+## POWER
+Clocks and governors, as presets (**BALANCED / RACE / COOL**) or knobs: GPU ceiling (new — cap the 925 MHz overclock), GPU governor and floor, CPU governor (now really applied to the game — the footer reads `+ games: <gov>`), CPU prime and gold floors, CPU deep idle (new), UFS clock scaling (new, pinned by default) and GRID affinity. Re-applied at boot; `uninstall.sh` restores stock. Full page: [POWER Tab](POWER-Tab).
 
-*ETK Pitstop TELEMETRY tab for Gran Turismo 5 (BCUS98114). Career rollup: **6 sessions · 50% clean · 3 crashes · 7,639 shaders banked · +1,273 avg/session**. The session log shows the full ledger schema — duration, RAM peak, load, GPU temp, battery drain, new-shader count, and the recovery signature (`RECOVERY:Adreno` = fence timeout, `RECOVERY:Silent` = soft hang). Config changes are logged inline so every tuning experiment is reproducible.*
+## HUD modes and chords
+The ETK DDU overlay (MangoHUD with ETK gauges) has three instrument sets, chosen in `etk.conf` (`ETK_HUD_MODE`): **GINSTR** (default — the jitter and slip gauges), **BASIC** (temp, load, RAM, shaders) and **LEAN** (new — temp, anti-lock and vault only). Hold `R1`+`L3` to cycle the HUD's position (top, bottom, default, off). `L1`+`R3` is panic recovery back to the ES frontend. The full punch box: [Track Manual](Track-Manual).
 
-## How to Install PS3 Games with the ETK
-**Note:** Install PS3 firmware before attempting to launch a game.
-The ETK solves the problem of installing PS3 Packages on ROCKNIX which is otherwise a ridiculous process, as indicated above.
-1. Place a single PS3 `.pkg` and `.rap` into `/storage/roms/etk/pkg_install_drop/`
-1. In ROCKNIX Tools > ETK Pitstop > TOOLS > Install a staged PS3 Package
-1. Wait for the automated process where ETK will handle RPCS3 installation for you and follow the on screen overlay instructions
-1. Quit ETK Pitstop after installation and run **Update Gamelists** in ROCKNIX so the newly-installed PS3 game appears in the PS3 system list. (Note: this does NOT refresh the ETK Pitstop entry itself — that's installed once by `./install.sh` and persisted by the Sentry.)
-
-![ETK Pitstop TOOLS tab: 'Install a staged PS3 Package' highlighted, 'Uninstall a Game' below; staging drop folder path shown](https://github.com/mercurious/etk/blob/main/docs/screenshots/etk_ROCKNIX_20260526_132606.png)
-
-*ETK Pitstop TOOLS tab — headless PS3 `.pkg` installer. Drop one `.pkg` (plus a `.rap` license if needed) into the staging folder shown, select **Install a staged PS3 Package**, and ETK drives RPCS3 through the install with overlay prompts. Solves the "you can't operate the RPCS3 desktop UI with just a gamepad" problem.*
-
-## Setting Up the Private Paddock (optional)
-The **Private Paddock** is your own personal cloud backup for shaders, a 2GB per-game remote vault that includes your settings and saves, all pushed and pulled straight from the rig to and from **your own private GitHub repo** over WiFi, with no host computer in the loop. ETK ships the tooling; the bytes are yours and are never shared. The **PADDOCK** tab only appears in ETK Pitstop once you've configured a token, so this whole feature is opt-in — leave the token blank and nothing changes.
+## The Private Paddock
+Your own personal cloud backup for shaders, settings and saves — pushed and pulled straight from the rig to **your own private GitHub repo** over WiFi, with no host computer in the loop. ETK ships the tooling; the bytes are yours and are never shared. The **PADDOCK** tab appears only once a token is configured.
 
 ### 1. Create a GitHub token (and repo)
-You need a GitHub Personal Access Token (PAT). Either type works:
+- **Classic PAT (easiest — lets ETK create the repo for you).** GitHub: *Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token*, tick the **`repo`** scope. `install.sh` creates a private `etk-paddock` repo on the first run.
+- **Fine-grained PAT (most locked-down).** Create the private repo yourself first (e.g. `etk-paddock`, **Private**), then *Fine-grained tokens → Generate new token*, scoped to **only that repo**, **Contents: Read and write**.
 
-- **Classic PAT (easiest — lets ETK create the repo for you).** On GitHub: *Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token*. Tick the **`repo`** scope and generate. You do **not** need to create the repo yourself — `install.sh` will create a private `etk-paddock` repo for you on the first run.
-- **Fine-grained PAT (most locked-down).** First create the private repo yourself on github.com (e.g. name it `etk-paddock`, visibility **Private**). Then *Settings → Developer settings → Fine-grained tokens → Generate new token*, scope it to **only that one repo**, and grant **Repository permissions → Contents: Read and write**. (Fine-grained tokens can't create repos, which is why you make the repo first.)
-
-> ⚠️ The repo **must be private**. ETK refuses to use a public repo — a public paddock would publicly *distribute* your vault, which is exactly what ETK is designed not to do.
+> ⚠️ The repo **must be private**. ETK refuses a public repo — a public paddock would publicly *distribute* your vault, which is exactly what ETK is designed not to do.
 
 ### 2. Configure `etk.conf`
-`etk.conf` lives in the repo root (it's generated on your first `./install.sh` and is gitignored, so your token never leaves your machine). Set:
-
 ```sh
 PADDOCK_TOKEN="ghp_your_token_here"
-# Optional — defaults to <your-github-username>/etk-paddock
-PADDOCK_REPO=""
+PADDOCK_REPO=""      # optional — defaults to <your-github-username>/etk-paddock
 ```
-
-Leave `PADDOCK_REPO` blank to accept the default `<token-owner>/etk-paddock`, or set it to `owner/repo` to use a specific repo name.
+`etk.conf` is gitignored, so your token never leaves your machine.
 
 ### 3. Run the installer
-```sh
-./install.sh
-```
-The installer's **PADDOCK LINK** step then:
-1. Verifies the token with GitHub and derives your username.
-2. Finds — or, with a classic `repo`-scope token, **creates** — the private repo.
-3. **Refuses to continue** if the repo is public.
-4. Seeds an initial commit if the repo is empty (uploads are GitHub Releases, which need a commit to tag).
-5. Writes the credential to the rig at `/storage/roms/etk/config/paddock.json` (root-only, `chmod 600`).
-
-If the token is rejected, or the repo is missing and your (fine-grained) token can't create it, the step prints exactly what to fix — correct it and re-run `./install.sh`.
+`./install.sh` — the **PADDOCK LINK** step verifies the token, finds or creates the repo, refuses a public one, seeds an initial commit if the repo is empty, and writes the credential to the rig (root-only, `chmod 600`). If something is wrong it prints exactly what to fix.
 
 ### 4. Use it on the rig
-Reboot or relaunch ETK Pitstop and open the **PADDOCK** tab. Each game row shows where its data lives — `LOCAL-ONLY`, `REMOTE-ONLY`, `BOTH`, or `EPOCH-OLD` (a bundle built against a different driver build). Use the **D-pad** to select **PUSH** or **PULL** and press **confirm** to run it.
+Open the **PADDOCK** tab. Each game row shows where its data lives — `LOCAL-ONLY`, `REMOTE-ONLY`, `BOTH`, or `EPOCH-OLD` (a bundle built against a different driver build). **PUSH** uploads that game's vault + config + saves, tagged to your current driver build; **PULL** brings it back after an SD swap, a reflash, or onto a second SM8250 device on the same driver build. Pulled shaders are checked against your live driver (the *homologation gate*): a mismatched bundle installs the config only.
 
-- **PUSH** uploads that game's vault + config + saves to your paddock, tagged to your current driver build.
-- **PULL** brings it back down to the rig — after an SD swap or reflash, or onto a second SM8250 device running the same driver build. Pulled shaders are checked against your live driver (the *homologation gate*): a mismatched bundle installs the config only and skips the stale shaders.
+> 💡 **TOOLS → Manage Shaders & Caches → Sweep** before a PUSH, so you bank a lean bundle.
 
-> 💡 Sweep stale shaders with **TOOLS → Manage Shaders** before a PUSH so you bank a lean bundle — a fresh driver build can strand >90% of a vault as dead weight.
+To disconnect, clear `PADDOCK_TOKEN` and re-run `./install.sh`, or run `uninstall.sh`. Your remote repo is never touched.
 
-To disconnect, clear `PADDOCK_TOKEN` in `etk.conf` and re-run `./install.sh`, or run `uninstall.sh` (which removes the rig credential). Your remote repo is never touched — it's your backup.
+See also: [Track Manual](Track-Manual) · [Kill-Switch Index](Kill-Switch-Index) · [Tested Games](Tested-Games)
