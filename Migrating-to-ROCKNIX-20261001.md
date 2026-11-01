@@ -1,5 +1,7 @@
 # Migrating to ROCKNIX 20261001 (the ABL era)
 
+> **Kept for the record.** ETK v0.11.0 needs ROCKNIX 20261101: follow [Migrating to ROCKNIX 20261101](Migrating-to-ROCKNIX-20261101) instead.
+
 ROCKNIX 20261001 moved SM8250 handhelds (the Retroid Pocket Flip 2 and its siblings) from the GRUB boot menu to the **ROCKNIX ABL** bootloader. The new bootloader loads exactly one file — `/flash/KERNEL`, an Android-style `boot.img` with its command line baked in — and offers no menu to fall back to. ETK v0.10.0 is built for it: the kit owns that one file carefully, with the stock kernel parked beside it and the ETK OS Guard watching the slot after every OS update.
 
 **The OS update is one-way.** Once a unit has taken 20261001 there is no path back to the GRUB menu short of a reflash. Read your starting point below before you touch anything.

@@ -11,7 +11,7 @@ That fetches the kit to `~\etk` (updating it in place on re-runs), pairs the han
 **For the full stack on Windows, flash the card image.** The PowerShell installer cannot deliver the kernel, and the kernel is where several of this release's features live.
 
 ## What you get on Windows
-The PowerShell port reads its rig-side step bodies verbatim out of `install.sh` at runtime, so both installers do the same thing on the same handheld. On a handheld already running ROCKNIX 20261001 it installs:
+The PowerShell port reads its rig-side step bodies verbatim out of `install.sh` at runtime, so both installers do the same thing on the same handheld. On a handheld already running ROCKNIX 20261101 it installs:
 - the kit (daemons, HUD, Pitstop, the Sentry, panic black box, DP-mirror daemon, crash-card rebind, SD game-tree rebind);
 - the certified RPCS3 GTK Edition core and the Turnip GTK driver catalog (fetched from the release and sha256-verified);
 - this release's rig steps, each run from `install.sh`'s own body by marker: the **UFS clock pin** (STEP 6.74), **USB and thermal wake off** (6.77), the **mDNS name heal** (6.78), the **battery guard** (6.79; `$EtkBatteryGuard` / `$EtkBatteryFloor` / `$EtkBatteryCheckMin` in `etk-env.ps1`), the **USB-net heal** (6.72), the crash-card preflight and the boot-slot restore on uninstall.
@@ -26,7 +26,7 @@ The PowerShell port reads its rig-side step bodies verbatim out of `install.sh` 
 | **Host shader-vault sync** (STEPS 2 and 4) | rsync semantics over tens of thousands of tiny files have no clean native-Windows equivalent | the handheld still vaults locally; back up over SMB (below), or use the [Private Paddock](ETK-Pitstop-App#the-private-paddock) |
 | `etk.conf` push and mDNS auto-discovery | host config lives in `etk-env.ps1`; Windows mDNS is not reliable | set `$RigSsh` to a literal IP if `SM8250.local` won't resolve |
 
-So a Windows-installed handheld on stock 20261001 runs the core, the driver and the kit on the **stock kernel**: no anti-lock, no mic, no USB-C video, no boot logo. Flash the card image for the full stack; the PowerShell installer can then keep that card's kit up to date (it never touches the kernel slot).
+So a Windows-installed handheld on stock 20261101 runs the core, the driver and the kit on the **stock kernel** until the GTK kernel reaches it: no anti-lock, no mic, no USB-C video. Pitstop `TOOLS` → **Check for ETK Updates** fetches the kernel on the handheld itself, or flash the card image for the full stack; the PowerShell installer can then keep that card's kit up to date (it never touches the kernel slot).
 
 ## Uninstall
 ```powershell
@@ -47,4 +47,4 @@ ROCKNIX shares `/storage` over SMB. Before a reflash or an uninstall with `-ZapV
 
 Full detail, fallbacks and the manual pairing recipe: [`windows_installer/WINDOWS_HOST_README.md`](https://github.com/mercurious/etk/blob/main/windows_installer/WINDOWS_HOST_README.md).
 
-See also: [Migrating to ROCKNIX 20261001](Migrating-to-ROCKNIX-20261001) · [Platforms](Platforms)
+See also: [Migrating to ROCKNIX 20261101](Migrating-to-ROCKNIX-20261101) · [Platforms](Platforms)

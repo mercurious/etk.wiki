@@ -1,6 +1,6 @@
 # Getting Started with ROCKNIX and Pro-tips
 
-ROCKNIX 20261001 and later boot the SM8250 handhelds through the **ROCKNIX ABL** bootloader. There is no GRUB menu any more: the bootloader loads one kernel file and has its own small menu on **Vol−**. This page is the ABL-era guide; if you are still on 20260901 or older, read [Migrating to ROCKNIX 20261001](Migrating-to-ROCKNIX-20261001) first.
+ROCKNIX 20261101 and later boot the SM8250 handhelds through **OpenABL**, a bootloader with a list of entries: hold **Vol−** at power-on to pick one. ETK's GTK kernel has its own entry beside the stock one. If you are on an older ROCKNIX, read [Migrating to ROCKNIX 20261101](Migrating-to-ROCKNIX-20261101) first.
 
 ## The boot menu (Vol−)
 Hold **Vol−** while powering on to open the bootloader's menu. The two things you will use:
@@ -45,4 +45,4 @@ Retroid Pocket SM8250 devices support [ROCKNIX's Install (internal) option](http
 - **The internal `/storage` is also the system partition.** Leave **≥ 1.5 GB headroom** (2 GB before an OS update); filling it breaks EmulationStation and boot.
 - Managing partitions from a host uses `fastboot` in the bootloader (the Vol− menu's fastboot mode); `fastboot` in U-Boot is not supported.
 
-See also: [ETK Pitstop App](ETK-Pitstop-App) · [Migrating to ROCKNIX 20261001](Migrating-to-ROCKNIX-20261001) · [Track Manual](Track-Manual)
+See also: [ETK Pitstop App](ETK-Pitstop-App) · [Migrating to ROCKNIX 20261101](Migrating-to-ROCKNIX-20261101) · [Track Manual](Track-Manual)

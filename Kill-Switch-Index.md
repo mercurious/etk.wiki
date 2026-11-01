@@ -5,7 +5,8 @@ Expertise ships as defaults, with a switch. Every feature the kit turns on has a
 ## Features added or changed in 0.10.0
 | Knob | Default | What `0` turns off | Since |
 |---|---|---|---|
-| `ETK_OSGUARD_ABL_RESTAGE` | `1` | the OS Guard's re-stage after a ROCKNIX update (it then only reports; stock stays in the slot) | 0.10.0 |
+| `ETK_OSGUARD_ABL_RESTAGE` | `1` | ROCKNIX 20261001 only: the OS Guard's re-stage after a ROCKNIX update (it then only reports; stock stays in the slot) | 0.10.0 |
+| `ETK_KERNEL_FETCH` | `1` | `install.sh` fetching the certified GTK kernel from the release on ROCKNIX 20261101 (a `KERNEL_IMAGE` you name always wins) | 0.11.0 |
 | `ETK_USBNET_HEAL` | `1` | the boot check that re-runs the OS's USB network start when it came up half-done | 0.10.0 |
 | `ETK_PITLINK_USB` | `1` | the Pitlink raw-USB channel at install (the Pitstop TOOLS switch is the runtime off; both ship off) | 0.10.0 |
 | `ETK_UFS_PIN` | `1` | the boot-time UFS clock pin (the GT5 load-freeze mitigation) | 0.10.0 |

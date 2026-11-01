@@ -3,7 +3,7 @@ The project is founded on the premise of tuning for *Gran Turismo HD Concept, 5 
 
 ## Start here
 - [README](https://github.com/mercurious/etk/tree/main#the-emulation-tuning-kit---gtk-edition) — install, Quick Start, system requirements, licensing
-- [Migrating to ROCKNIX 20261001](Migrating-to-ROCKNIX-20261001) — **read this before updating a v0.9.0 rig**
+- [Migrating to ROCKNIX 20261101](Migrating-to-ROCKNIX-20261101) — **read this before updating your rig**
 - [Using ROCKNIX](Using-ROCKNIX-Guide) — the boot menu, first boot, OS updates, internal storage
 - [Windows Host](Windows-Host) — what the PowerShell installer does and does not do
 - [Tested Games](Tested-Games) · [Platforms](Platforms) · [FAQ](FAQ)

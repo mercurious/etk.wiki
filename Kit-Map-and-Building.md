@@ -76,7 +76,7 @@ etk/
 
 ## The companion repos
 Every component of the kit is a public fork. You can build all of it yourself:
-- [rocknix-gtk](https://github.com/mercurious/rocknix-gtk) — the OS and kernel (the anti-lock boot settings, the audio-boot fix, the Flip 2 device-tree fixes, the boot logo, USB-C charging; kernel `boot.img` lane for ROCKNIX 20261001+)
+- [rocknix-gtk](https://github.com/mercurious/rocknix-gtk) — the OS and kernel (the anti-lock boot settings, the audio-boot fix, the Flip 2 device-tree fixes, the boot logo, USB-C charging; a raw PE Image for ROCKNIX 20261101+, a `boot.img` on 20261001)
 - [etk-rpcs3-gtk](https://github.com/mercurious/etk-rpcs3-gtk) — RPCS3 GTK Edition (the road-flicker fix, the GTK nets, Pitlink, the GT6 boot fixes)
 - [etk-turnip-gtk](https://github.com/mercurious/etk-turnip-gtk) — the Mesa Turnip GTK driver (the LSD dials)
 - [chiaki-rocknix](https://github.com/mercurious/chiaki-rocknix) — the Remote Play client
@@ -85,9 +85,9 @@ Every component of the kit is a public fork. You can build all of it yourself:
 
 ## Building
 The kit's binaries are minted on a build node, never on the operator's laptop, through `forge.sh` and the lanes in `tools/forge/`:
-- `./forge.sh kernel` — a ROCKNIX-GTK kernel; for 20261001+ bases (`FORGE_KERNEL_BASEDATE=20261001`) the lane mints a `boot.img` with both Flip 2 device trees and the kit's mic/USB-C fixes spliced in at mint (`ETK_KIT_DTB`, `ETK_INTERNAL_MIC`), the USB-C mux driver built in for the boot logo (`ETK_GPIO_SBU_BUILTIN`).
+- `./forge.sh kernel` — a ROCKNIX-GTK kernel: on 20261101+ bases (`FORGE_KERNEL_BASEDATE=20261101`) a raw PE Image, with the device trees derived on the handheld at deploy; on 20261001 the lane mints a `boot.img` with both Flip 2 device trees and the kit's mic/USB-C fixes spliced in at mint (`ETK_KIT_DTB`, `ETK_INTERNAL_MIC`), the USB-C mux driver built in for the boot logo (`ETK_GPIO_SBU_BUILTIN`).
 - `./forge.sh rpcs3` / `./forge.sh turnip` — the core and the driver; `--hunt <id>` builds a grant-gated trial core in its own tree (see [Engineer Autonomy](Engineer-Autonomy)).
-- `./forge.sh image` — the flashable card image on the 20261001 base, with the GTK kernel already in the slot and stock parked beside it.
+- `./forge.sh image` — the flashable card image on the 20261101 base, with the GTK kernel in its own boot entry beside stock.
 - `tools/forge/provision_node.sh` rebuilds a destroyed build node from the repos alone.
 
 Every mint is an operator action (it is someone else's computer and can brick a rig). The release gates — `tools/release_sanity.sh`, the `test_installers.py` / `test_paddock.py` / `test_notify.py` / `test_install_queue.py` / `test_stack_tag.sh` harnesses, asset hashes and the pseudonym sweep — run at every cut, and the driver pins must agree in five places (`install.sh` `CERTIFIED_BUILDS` and `driver_sha()`, `config/gtk_stack.json`, the image-build default and the PowerShell `$certified` block) or the gate fails.
