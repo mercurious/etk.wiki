@@ -1,17 +1,5 @@
 ## Tested Games (RPCS3)
 Snapshot of per-game status from on-device testing with links to tuned RPCS3 configurations.
-
-<!-- AT THE CUT: re-run `python3 tools/tested_games.py --names names.tsv` against the ledger and replace the table and the snapshot line below; the 0.10.0 notes stay. -->
-*Ledger snapshot: 2026-08-10 · 1,571 scored sessions · ETK v0.8.4 · RPCS3 GTK Edition 0.8.5 · Turnip 26.1.6_gtk_0.7. The 0.10.0 notes below are from the October 2026 hunts on the certified v0.10.0 stack (RPCS3 GTK Edition 0.10.0 · Turnip 26.2.2_gtk_0.7 · ROCKNIX 20261001) and override the row notes where they differ.*
-
-### What changed on v0.10.0
-- **Gran Turismo 6 boots to My Home** on the 0.10.0 core, on both garage handhelds. GT6 never booted on the new emulator base: two upstream changes, each made for another game, broke it — a startup memory mapping moved by a wholesale revert (made for Mortal Kombat Komplete Edition) deadlocked it at boot, and a guard added for Killzone 3 dropped a write to a page GT6 maps on demand, so it read a null pointer three seconds later. Both were found by bisecting with the new [hunt tooling](Engineer-Autonomy) and both are fixed in the fork. GT6 ships with its bundled MLAA, motion-blur and colour-buffer patches enabled. Still open: a rare interrupt-handler race (a null read in the game's own handler). **The garage owns neither Killzone 3 nor Mortal Kombat KE** — if you do, please tell us whether they still boot on 0.10.0.
-- **Ridge Racer 7** stays `regression`, and now we know why: a **base RSX command-stream desync race** — the emulator fetches float data as commands during guest memory churn — not a toolchain or ETK regression. The fork's semaphore park (a GT pack-racing CPU saver) makes it about 8× more frequent but does not cause it; with the park off RR7 still dies at a median ~8 min. Upstream RPCS3 [#19820](https://github.com/RPCS3/rpcs3/pull/19820) is the candidate fix, targeted for ETK 0.11.0.
-- **Gran Turismo 5** (the full game) is still `in-game` and *pending*: it freezes the whole chip mid-race with nothing in the log — a firmware reset, not an emulator crash. Two fixes shipped in 0.10.0 lengthened the runs: the CPU governor now really reaches the game (see [POWER Tab](POWER-Tab)) and the UFS clock pin got GT5 through the track load that had killed every run before it. The silent load-stall remains the boss.
-- The GT5P titles remain the tuning target and the best-evidenced rows; every new title still starts on the shipped per-title tune or the golden default.
-
-*Rows are ordered by Status — `playable` first, then `in-game`, `menus`, `regression`, `none` — and within each status by session count, so the titles that work best and are best evidenced rise to the top. Every game name links to the tuned RPCS3 config the reference rig actually ran.*
-
 | ID | Game Config | Status | FPS (mean) | N | Audio | Notes | Vault Size |
 |---|---|---|---|---|---|---|---|
 | `NPEA00050` | [Gran Turismo Prologue Spec III](https://github.com/mercurious/etk/blob/main/config/config_NPEA00050.yml) | `playable` | 25.0 | 675 | Race stutter | Primary ETK target. Very good performance. Better than Spec II | 423 MB |
